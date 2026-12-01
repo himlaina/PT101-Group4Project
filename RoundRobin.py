@@ -1,6 +1,4 @@
-
 from collections import deque
-
 
 def read_int(prompt, minimum=0):
     while True:
@@ -79,7 +77,7 @@ def round_robin(processes, quantum):
                 current_time = arrival_order[next_process]["arrival"]
 
             while (next_process < total and
-                   arrival_order[next_process]["arrival"] <= current_time):
+                arrival_order[next_process]["arrival"] <= current_time):
 
                 ready.append(arrival_order[next_process]["pid"])
                 next_process += 1
@@ -97,7 +95,7 @@ def round_robin(processes, quantum):
         item["remaining"] -= run_time
 
         while (next_process < total and
-               arrival_order[next_process]["arrival"] <= current_time):
+            arrival_order[next_process]["arrival"] <= current_time):
 
             ready.append(arrival_order[next_process]["pid"])
             next_process += 1
@@ -209,11 +207,6 @@ def display_results(timeline, metrics, quantum):
 
 def main():
 
-    print("=" * 68)
-    print("       ROUND ROBIN CPU SCHEDULING SIMULATOR")
-    print("                  PT 101 - Topic 2")
-    print("=" * 68)
-
     processes = get_processes()
 
     quantum = read_int("\nEnter Time Quantum: ", 1)
@@ -222,6 +215,14 @@ def main():
 
     display_results(timeline, metrics, quantum)
 
+    count = len(metrics)
+    return {
+        "name": "Round Robin",
+        "key": "round_robin",
+        "tat": sum(row["tat"] for row in metrics) / count,
+        "wt": sum(row["wt"] for row in metrics) / count,
+        "rt": sum(row["rt"] for row in metrics) / count
+    }
 
 if __name__ == "__main__":
     main()

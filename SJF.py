@@ -1,18 +1,38 @@
 def non_preemptive_sjf():
-    print("=== NON-PREEMPTIVE SHORTEST JOB FIRST (SJF) SCHEDULING ===\n")
-    
-    try:
-        n = int(input("Enter number of processes: "))
-    except ValueError:
-        print("Invalid input. Please enter an integer.")
-        return
+
+    while True:
+        try:
+            n = int(input("Enter number of processes: "))
+            if n > 0:
+                break
+            print("Number of processes must be greater than 0.")
+        except ValueError:
+            print("Invalid input. Please enter an integer.")
 
     processes = []
+    
     for i in range(n):
-        print(f"\n--- Process {i + 1} ---")
-        pid = input("Enter Process ID (e.g., P1): ").strip()
-        at = int(input(f"Enter Arrival Time for {pid}: "))
-        bt = int(input(f"Enter Burst Time for {pid}: "))
+        print("\nProcess", i + 1)
+        pid = "P" + str(i + 1)
+
+        while True:
+            try:
+                at = int(input("Arrival Time: "))
+                if at >= 0:
+                    break
+                print("Arrival time cannot be negative.")
+            except ValueError:
+                print("Invalid input! Please enter an integer.")
+
+        while True:
+            try:
+                bt = int(input("Burst Time: "))
+                if bt > 0:
+                    break
+                print("Burst time must be greater than 0.")
+            except ValueError:
+                print("Invalid input! Please enter an integer.")
+
         processes.append({
             "pid": pid,
             "at": at,
@@ -45,7 +65,7 @@ def non_preemptive_sjf():
         selected["ct"] = end_time
         selected["tat"] = selected["ct"] - selected["at"]
         selected["wt"] = selected["tat"] - selected["bt"]
-        selected["rt"] = start_time - selected["at"]  # In non-preemptive SJF, RT == WT
+        selected["rt"] = start_time - selected["at"]
         selected["completed"] = True
 
         timeline.append((selected["pid"], start_time, end_time))
@@ -98,6 +118,14 @@ def non_preemptive_sjf():
     print(f"Average Waiting Time (WT)     : {avg_wt:.2f}")
     print(f"Average Response Time (RT)    : {avg_rt:.2f}")
     print("=" * 60)
+
+    return {
+        "name": "Shortest Job First",
+        "key": "sjf",
+        "tat": avg_tat,
+        "wt": avg_wt,
+        "rt": avg_rt
+    }
 
 
 if __name__ == "__main__":

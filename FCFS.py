@@ -1,168 +1,168 @@
-print("=" * 55)
-print("          FCFS CPU SCHEDULING SYSTEM")
-print("=" * 55)
+def FCFS():
 
-# USER INPUT
-while True:
-    try:
-        n = int(input("\nEnter number of processes: "))
-        if n > 0:
-            break
-        print("Please enter at least 1 process.")
-    except ValueError:
-        print("Invalid input! Enter a number.")
-
-processes = []
-
-for i in range(n):
-
-    print(f"\nEnter details for Process {i + 1}")
-
-    pid = input("Process ID: ")
-
+    # USER INPUT
     while True:
         try:
-            at = int(input("Arrival Time: "))
-            bt = int(input("Burst Time: "))
-
-            if at >= 0 and bt > 0:
+            n = int(input("\nEnter number of processes: "))
+            if n > 0:
                 break
-
-            print("Arrival time must be >= 0 and burst time > 0.")
-
+            print("Please enter at least 1 process.")
         except ValueError:
-            print("Invalid input! Enter integers only.")
+            print("Invalid input! Enter a number.")
 
-    processes.append({
-        "pid": pid,
-        "at": at,
-        "bt": bt,
-        "ct": 0,
-        "tat": 0,
-        "wt": 0,
-        "rt": 0
-    })
+    processes = []
 
-processes.sort(key=lambda p: p["at"])
+    for i in range(n):
+        print("\nProcess", i + 1)
+        pid = "P" + str(i + 1)
 
-time = 0
-timeline = []
+        while True:
+            try:
+                at = int(input("Arrival Time: "))
+                if at >= 0:
+                    break
+                print("Arrival time cannot be negative.")
+            except ValueError:
+                print("Invalid input! Please enter an integer.")
 
-total_ct = 0
-total_tat = 0
-total_wt = 0
-total_rt = 0
+        while True:
+            try:
+                bt = int(input("Burst Time: "))
+                if bt > 0:
+                    break
+                print("Burst time must be greater than 0.")
+            except ValueError:
+                print("Invalid input! Please enter an integer.")
 
-for p in processes:
-
-    if time < p["at"]:
-        timeline.append({
-            "pid": "IDLE",
-            "start": time,
-            "end": p["at"]
+        processes.append({
+            "pid": pid,
+            "at": at,
+            "bt": bt,
+            "ct": 0,
+            "tat": 0,
+            "wt": 0,
+            "rt": 0
         })
 
-        time = p["at"]
+    processes.sort(key=lambda p: p["at"])
 
-    start_time = time
-    p["rt"] = start_time - p["at"]
+    time = 0
+    timeline = []
 
-    time += p["bt"]
+    total_ct = 0
+    total_tat = 0
+    total_wt = 0
+    total_rt = 0
 
-    p["ct"] = time
+    for p in processes:
 
-    p["tat"] = p["ct"] - p["at"]
+        if time < p["at"]:
+            timeline.append({
+                "pid": "IDLE",
+                "start": time,
+                "end": p["at"]
+            })
 
-    p["wt"] = p["tat"] - p["bt"]
+            time = p["at"]
 
-    timeline.append({
-        "pid": p["pid"],
-        "start": start_time,
-        "end": time
-    })
+        start_time = time
+        p["rt"] = start_time - p["at"]
 
-    total_ct += p["ct"]
-    total_tat += p["tat"]
-    total_wt += p["wt"]
-    total_rt += p["rt"]
+        time += p["bt"]
 
-print("\n" + "=" * 55)
-print("                  GANTT CHART")
-print("=" * 55)
+        p["ct"] = time
 
-width = 9
+        p["tat"] = p["ct"] - p["at"]
 
-for segment in timeline:
-    print("+" + "-" * width, end="")
-print("+")
+        p["wt"] = p["tat"] - p["bt"]
 
-for segment in timeline:
-    print("|" + segment["pid"].center(width), end="")
-print("|")
+        timeline.append({
+            "pid": p["pid"],
+            "start": start_time,
+            "end": time
+        })
 
-for segment in timeline:
-    print("+" + "-" * width, end="")
-print("+")
+        total_ct += p["ct"]
+        total_tat += p["tat"]
+        total_wt += p["wt"]
+        total_rt += p["rt"]
 
-print("\nTIME INTERVALS:")
+    print("\n" + "=" * 55)
+    print("                  GANTT CHART")
+    print("=" * 55)
 
-for segment in timeline:
-    print(f"{segment['start']} -> ", end="")
+    width = 9
 
-print(timeline[-1]["end"])
+    for segment in timeline:
+        print("+" + "-" * width, end="")
+    print("+")
 
-print("\n" + "=" * 75)
-print("                    PROCESS TABLE")
-print("=" * 75)
+    for segment in timeline:
+        print("|" + segment["pid"].center(width), end="")
+    print("|")
 
-print(
-    f"{'PID':<12}"
-    f"{'AT':<10}"
-    f"{'BT':<10}"
-    f"{'CT':<10}"
-    f"{'TAT':<10}"
-    f"{'WT':<10}"
-    f"{'RT':<10}"
-)
+    for segment in timeline:
+        print("+" + "-" * width, end="")
+    print("+")
 
-print("-" * 75)
+    print("\nTIME INTERVALS:")
 
-for p in processes:
+    for segment in timeline:
+        print(f"{segment['start']} -> ", end="")
+
+    print(timeline[-1]["end"])
+
+    print("\n" + "=" * 75)
+    print("                    PROCESS TABLE")
+    print("=" * 75)
+
     print(
-        f"{p['pid']:<12}"
-        f"{p['at']:<10}"
-        f"{p['bt']:<10}"
-        f"{p['ct']:<10}"
-        f"{p['tat']:<10}"
-        f"{p['wt']:<10}"
-        f"{p['rt']:<10}"
+        f"{'PID':<12}"
+        f"{'AT':<10}"
+        f"{'BT':<10}"
+        f"{'CT':<10}"
+        f"{'TAT':<10}"
+        f"{'WT':<10}"
+        f"{'RT':<10}"
     )
 
-print("-" * 75)
+    print("-" * 75)
 
-avg_ct = total_ct / n
-avg_tat = total_tat / n
-avg_wt = total_wt / n
-avg_rt = total_rt / n
+    for p in processes:
+        print(
+            f"{p['pid']:<12}"
+            f"{p['at']:<10}"
+            f"{p['bt']:<10}"
+            f"{p['ct']:<10}"
+            f"{p['tat']:<10}"
+            f"{p['wt']:<10}"
+            f"{p['rt']:<10}"
+        )
 
-print("\n" + "=" * 55)
-print("                AVERAGE RESULTS")
-print("=" * 55)
+    print("-" * 75)
 
-print(f"Average Completion Time   : {avg_ct:.2f}")
-print(f"Average Turnaround Time   : {avg_tat:.2f}")
-print(f"Average Waiting Time      : {avg_wt:.2f}")
-print(f"Average Response Time     : {avg_rt:.2f}")
+    avg_ct = total_ct / n
+    avg_tat = total_tat / n
+    avg_wt = total_wt / n
+    avg_rt = total_rt / n
 
-print("\n" + "=" * 55)
-print("              FCFS COMPARISON")
-print("=" * 55)
+    print("\n" + "=" * 55)
+    print("                AVERAGE RESULTS")
+    print("=" * 55)
 
-print("Algorithm: First Come, First Served")
-print("Type: Non-Preemptive")
-print("Scheduling: Based on Arrival Time")
-print("Execution: First process to arrive runs first.")
-print("Preemption: Not allowed.")
+    print(f"Average Completion Time   : {avg_ct:.2f}")
+    print(f"Average Turnaround Time   : {avg_tat:.2f}")
+    print(f"Average Waiting Time      : {avg_wt:.2f}")
+    print(f"Average Response Time     : {avg_rt:.2f}")
 
-print("\nFCFS CPU Scheduling Completed!")
-print("=" * 55)
+    return {
+        "name": "First Come, First Served",
+        "key": "fcfs",
+        "tat": avg_tat,
+        "wt": avg_wt,
+        "rt": avg_rt
+    }
+
+
+if __name__ == "__main__":
+    FCFS()

@@ -1,5 +1,13 @@
 def SRTF():
-    processes = int(input("Enter the number of processes: "))
+    
+    try:
+        processes = int(input("Enter the number of processes: "))
+        if processes <= 0:
+            print("Number of processes must be greater than 0.")
+            return
+    except ValueError:
+        print("Invalid input! Please try again.")
+        return
 
     processID = []
     AT = []
@@ -9,15 +17,23 @@ def SRTF():
         print("\nProcess", i + 1)
         processID.append("P" + str(i + 1))
 
-        arrival_time = int(input("Arrival Time: "))
-        while arrival_time < 0:
-            arrival_time = int(input("Cannot be negative, try again: "))
-        AT.append(arrival_time)
+        try:
+            arrival_time = int(input("Arrival Time: "))
+            while arrival_time < 0:
+                arrival_time = int(input("Cannot be negative, try again: "))
+            AT.append(arrival_time)
+        except ValueError:
+            print("Invalid input! Please enter an integer.")
+            return
 
-        burst_time = int(input("Burst Time: "))
-        while burst_time <= 0:
-            burst_time = int(input("Must be more than 0, try again: "))
-        BT.append(burst_time)
+        try:
+            burst_time = int(input("Burst Time: "))
+            while burst_time <= 0:
+                burst_time = int(input("Must be more than 0, try again: "))
+            BT.append(burst_time)
+        except ValueError:
+            print("Invalid input! Please enter an integer.")
+            return
 
     def gantt_chart(blocks):
         merged = []
@@ -58,6 +74,12 @@ def SRTF():
         print("Average RT: ", round(total_RT / processes, 2))
         print("\n")
 
+        return {
+            "tat": round(total_TAT / processes, 2),
+            "wt": round(total_WT / processes, 2),
+            "rt": round(total_RT / processes, 2)
+        }
+
     CT = [0] * processes
     start = [-1] * processes
     remaining = BT.copy()
@@ -87,7 +109,14 @@ def SRTF():
                 CT[pick] = time
                 done += 1
 
-    results("Shortest Remaining Time First", blocks, CT, start)
+    averages = results("Shortest Remaining Time First\n", blocks, CT, start)
+    return {
+        "name": "Shortest Remaining Time First",
+        "key": "srtf",
+        "tat": averages["tat"],
+        "wt": averages["wt"],
+        "rt": averages["rt"]
+    }
 
 
 if __name__ == "__main__":
